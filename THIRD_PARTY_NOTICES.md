@@ -1,8 +1,10 @@
 # Third-party notices
 
-This repo lists plugins by other people in [`plugins.json`](plugins.json). It does not copy their code: Claude Code downloads each plugin from its own repository when you install it. Each one is covered by its own license, not by this repo's MIT license.
+Plugins by other people are listed in [`plugins.json`](plugins.json). This repo does not copy their code: Claude Code downloads each plugin from its own repository when you install it.
 
-Skills by other people that are copied into [`skills/`](skills/) keep their original `LICENSE` file inside their folder and are listed here too.
+Skills by other people are listed in [`skills.json`](skills.json) and included as git submodules in [`vendor/`](vendor/). A submodule points at the author's own repository at a fixed commit, so their files, `LICENSE` included, stay exactly as they published them.
+
+Each one is covered by its own license, not by this repo's MIT license.
 
 ## Plugins
 
@@ -18,6 +20,23 @@ Skills by other people that are copied into [`skills/`](skills/) keep their orig
 - Author: Vercel, Inc.
 - License: Apache License 2.0. Full text: https://github.com/vercel/vercel-plugin/blob/main/LICENSE
 
+### Hallmark
+
+- Repository: https://github.com/Nutlope/hallmark
+- Author: Nutlope
+- License: MIT. Full text: https://github.com/Nutlope/hallmark/blob/main/LICENSE
+- Its photo library lists Wikimedia Commons images, each under its own licence (CC0, public domain, CC BY or CC BY-SA).
+
 ## Skills
 
-None yet.
+### video-use (`vendor/video-use`)
+
+- Repository: https://github.com/browser-use/video-use
+- Author: Browser Use
+- License: MIT. Full text: [`vendor/video-use/LICENSE`](vendor/video-use/LICENSE)
+
+### video-lens, video-lens-gallery, video-lens-recs (`vendor/video-lens`)
+
+- Repository: https://github.com/kar2phi/video-lens
+- Author: kar2phi
+- License: MIT. Full text: [`vendor/video-lens/LICENSE`](vendor/video-lens/LICENSE)

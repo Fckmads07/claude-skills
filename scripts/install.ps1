@@ -45,6 +45,7 @@ foreach ($p in $Manifest.plugins) {
 }
 
 Write-Host '== Skills' -ForegroundColor Cyan
+& git -C $Repo submodule update --init
 Sync-SkillLinks
 
 Write-Host ''

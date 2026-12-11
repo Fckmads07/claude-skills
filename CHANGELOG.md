@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-10 (later)
+
+- Added plugin **hallmark** 2.0.0 (Nutlope/hallmark, MIT).
+- Added skills **video-use** (browser-use/video-use, MIT) and **video-lens**, **video-lens-gallery**, **video-lens-recs** (kar2phi/video-lens, MIT) as git submodules in `vendor/`, listed in the new `skills.json`.
+- `install.ps1` now initialises submodules and links every skill in `skills.json`; `update.ps1` moves each submodule to its latest commit.
+
 ## 2026-12-10
 
 - Created the repo: README, MIT license, third-party notices, `plugins.json`, and the `install.ps1` / `update.ps1` scripts.

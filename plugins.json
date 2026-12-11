@@ -8,6 +8,10 @@
     {
       "name": "understand-anything",
       "source": "Egonex-AI/Understand-Anything"
+    },
+    {
+      "name": "hallmark",
+      "source": "Nutlope/hallmark"
     }
   ],
   "plugins": [
@@ -27,6 +31,15 @@
       "license": "Apache-2.0",
       "version": "0.56.0",
       "added": "2026-11-23"
+    },
+    {
+      "id": "hallmark@hallmark",
+      "description": "Anti-AI-slop design skill: builds and redesigns web pages with real themes and layouts, and lints them for generic AI-looking tells (/hallmark:hallmark).",
+      "homepage": "https://github.com/Nutlope/hallmark",
+      "license": "MIT",
+      "version": "2.0.0",
+      "added": "2026-12-10",
+      "needs": "Node.js 18+; optional puppeteer-core + Chrome for render checks; optional TOGETHER_API_KEY for image generation"
     }
   ]
 }

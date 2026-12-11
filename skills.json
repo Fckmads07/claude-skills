@@ -1,0 +1,39 @@
+{
+  "$comment": "Skills by other people, kept as git submodules in vendor/. scripts/install.ps1 links each 'path' into ~/.claude/skills/<name>; scripts/update.ps1 pulls the latest commit of every submodule. My own skills go in skills/ and are linked automatically.",
+  "skills": [
+    {
+      "name": "video-use",
+      "path": "vendor/video-use",
+      "description": "Edit videos by conversation: transcribe, cut, colour grade, add overlays and burn subtitles with ffmpeg.",
+      "homepage": "https://github.com/browser-use/video-use",
+      "license": "MIT",
+      "added": "2026-12-10",
+      "needs": "ffmpeg, Python 3.10+ with requests/librosa/matplotlib/pillow/numpy, and an ELEVENLABS_API_KEY in vendor/video-use/.env"
+    },
+    {
+      "name": "video-lens",
+      "path": "vendor/video-lens/skills/video-lens",
+      "description": "Paste a YouTube link and get a summary, key points and timestamped topics as an HTML report.",
+      "homepage": "https://github.com/kar2phi/video-lens",
+      "license": "MIT",
+      "added": "2026-12-10",
+      "needs": "python3; installs youtube-transcript-api and yt-dlp into its own venv on first use (asks first)"
+    },
+    {
+      "name": "video-lens-gallery",
+      "path": "vendor/video-lens/skills/video-lens-gallery",
+      "description": "Browse all saved video-lens reports in one gallery page.",
+      "homepage": "https://github.com/kar2phi/video-lens",
+      "license": "MIT",
+      "added": "2026-12-10"
+    },
+    {
+      "name": "video-lens-recs",
+      "path": "vendor/video-lens/skills/video-lens-recs",
+      "description": "YouTube video recommendations from your channels and watch history.",
+      "homepage": "https://github.com/kar2phi/video-lens",
+      "license": "MIT",
+      "added": "2026-12-10"
+    }
+  ]
+}

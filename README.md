@@ -12,14 +12,18 @@ Installed from a plugin marketplace. The code stays in its own repo; [`plugins.j
 |---|---|---|---|
 | [understand-anything](https://github.com/Egonex-AI/Understand-Anything) | Turns any codebase into an interactive knowledge graph, guided tour and dashboard. Commands: `/understand`, `/understand-dashboard`, `/understand-chat`, `/understand-explain`, `/understand-diff`, `/understand-onboard`. Needs Node.js 22+ and pnpm 10+. | MIT | 2.9.8 |
 | [vercel](https://github.com/vercel/vercel-plugin) | Vercel deployments, build status, logs, domains and env vars from Claude Code. | Apache-2.0 | 0.56.0 |
+| [hallmark](https://github.com/Nutlope/hallmark) | Anti-AI-slop design skill: builds and redesigns pages with real themes and layouts, and lints them for generic AI-looking tells. Command: `/hallmark:hallmark`. Optional: `puppeteer-core` + Chrome for render checks, `TOGETHER_API_KEY` for image generation. | MIT | 2.0.0 |
 
 ### Skills
 
-My own skills, and skills I copied in, live in [`skills/`](skills/), one folder each with a `SKILL.md`. None yet.
+Skills by other people are kept as git submodules in [`vendor/`](vendor/) and listed in [`skills.json`](skills.json). My own skills go in [`skills/`](skills/), one folder each with a `SKILL.md` (none yet).
 
 | Skill | What it does | Source | License |
 |---|---|---|---|
-| — | | | |
+| `video-use` | Edit videos by conversation: transcribe, cut, colour grade, overlays, burned-in subtitles. Needs `ffmpeg`, Python with `requests librosa matplotlib pillow numpy`, and an `ELEVENLABS_API_KEY` in `vendor/video-use/.env` (git-ignored). | [browser-use/video-use](https://github.com/browser-use/video-use) | MIT |
+| `video-lens` | Paste a YouTube link, get a summary, key points and timestamped topics as an HTML report. Installs its Python packages into its own venv on first use, after asking. | [kar2phi/video-lens](https://github.com/kar2phi/video-lens) | MIT |
+| `video-lens-gallery` | Browse all saved video-lens reports. | [kar2phi/video-lens](https://github.com/kar2phi/video-lens) | MIT |
+| `video-lens-recs` | YouTube recommendations from your channels and watch history. | [kar2phi/video-lens](https://github.com/kar2phi/video-lens) | MIT |
 
 ### Synced from claude.ai
 
@@ -30,7 +34,7 @@ These come with my claude.ai account and sync to Claude Code by themselves, so t
 Needs [Claude Code](https://claude.com/claude-code) and Git.
 
 ```powershell
-git clone https://github.com/Fckmads07/claude-skills.git "$HOME\Documents\claude-skills"
+git clone --recurse-submodules https://github.com/Fckmads07/claude-skills.git "$HOME\Documents\claude-skills"
 ```
 
 ```powershell
@@ -45,14 +49,15 @@ The script adds the marketplaces, installs the plugins, and links each skill fol
 powershell -ExecutionPolicy Bypass -File "$HOME\Documents\claude-skills\scripts\update.ps1"
 ```
 
-This pulls the repo, updates every marketplace and plugin, writes the new versions into `plugins.json`, adds any plugin I installed without recording it, and re-links the skills. Then review `git diff`, update this README and [`CHANGELOG.md`](CHANGELOG.md), and commit.
+This pulls the repo, moves every skill in `vendor/` to its latest commit, updates every marketplace and plugin, writes the new versions into `plugins.json`, adds any plugin I installed without recording it, and re-links the skills. Then review `git diff`, update this README and [`CHANGELOG.md`](CHANGELOG.md), and commit.
 
 Use `-NoUpdate` to only record what's installed, without updating anything.
 
 ## Add something new
 
 - **A plugin:** `claude plugin marketplace add <owner/repo>`, then `claude plugin install <plugin>@<marketplace>`. Run `update.ps1 -NoUpdate` to record it, then fill in its row above.
-- **A skill:** put it in `skills/<name>/SKILL.md`, along with its `LICENSE` if it came from someone else. Run `install.ps1` to link it, and add a row above. Credit it in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) if it isn't mine.
+- **Someone else's skill:** `git submodule add <repo-url> vendor/<name>`, add an entry to `skills.json` whose `path` points at the folder holding its `SKILL.md`, run `install.ps1` to link it, add a row above, and credit it in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+- **My own skill:** put it in `skills/<name>/SKILL.md` and run `install.ps1` to link it.
 
 Or just ask Claude to install it. It adds it here and does all of the above.
 

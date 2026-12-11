@@ -1,0 +1,6 @@
+[submodule "vendor/video-use"]
+	path = vendor/video-use
+	url = https://github.com/browser-use/video-use.git
+[submodule "vendor/video-lens"]
+	path = vendor/video-lens
+	url = https://github.com/kar2phi/video-lens.git

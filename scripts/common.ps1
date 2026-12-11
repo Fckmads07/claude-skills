@@ -32,23 +32,43 @@ function Get-ClaudeJson([string[]]$CliArgs) {
   foreach ($item in ($out | ConvertFrom-Json)) { $item }
 }
 
-# Links every skills/<name>/ folder that has a SKILL.md into ~/.claude/skills/<name>.
+function Read-SkillsManifest {
+  $path = Join-Path $script:Repo 'skills.json'
+  if (-not (Test-Path $path)) { return @() }
+  @((Get-Content -Raw -Encoding UTF8 $path | ConvertFrom-Json).skills)
+}
+
+# Every skill to link: my own skills/<name>/ folders, plus the entries in skills.json
+# (skills by other people, kept as submodules in vendor/).
+function Get-SkillSources {
+  foreach ($d in (Get-ChildItem -Directory (Join-Path $script:Repo 'skills') -ErrorAction SilentlyContinue)) {
+    if (Test-Path (Join-Path $d.FullName 'SKILL.md')) { [pscustomobject]@{ Name = $d.Name; Path = $d.FullName } }
+  }
+  foreach ($s in (Read-SkillsManifest)) {
+    [pscustomobject]@{ Name = $s.name; Path = (Join-Path $script:Repo ($s.path -replace '/', '\')) }
+  }
+}
+
+# Links every skill into ~/.claude/skills/<name> with a directory junction.
 function Sync-SkillLinks {
   New-Item -ItemType Directory -Force $script:ClaudeSkills | Out-Null
-  $skillDirs = @(Get-ChildItem -Directory (Join-Path $script:Repo 'skills') -ErrorAction SilentlyContinue |
-    Where-Object { Test-Path (Join-Path $_.FullName 'SKILL.md') })
-  if ($skillDirs.Count -eq 0) { Write-Host '  (no skills in skills/ yet)'; return }
-  foreach ($s in $skillDirs) {
+  $sources = @(Get-SkillSources)
+  if ($sources.Count -eq 0) { Write-Host '  (no skills yet)'; return }
+  foreach ($s in $sources) {
+    if (-not (Test-Path (Join-Path $s.Path 'SKILL.md'))) {
+      Write-Warning "skip  $($s.Name): no SKILL.md in $($s.Path). Run: git submodule update --init"
+      continue
+    }
     $target = Join-Path $script:ClaudeSkills $s.Name
     if (Test-Path $target) {
       $item = Get-Item $target -Force
-      if ($item.LinkType -eq 'Junction' -and @($item.Target) -contains $s.FullName) {
+      if ($item.LinkType -eq 'Junction' -and @($item.Target) -contains $s.Path) {
         Write-Host "  ok    $($s.Name)"
       } else {
         Write-Warning "skip  $($s.Name): $target already exists and is not a link to this repo. Move it away and run again."
       }
     } else {
-      New-Item -ItemType Junction -Path $target -Target $s.FullName | Out-Null
+      New-Item -ItemType Junction -Path $target -Target $s.Path | Out-Null
       Write-Host "  link  $($s.Name)"
     }
   }

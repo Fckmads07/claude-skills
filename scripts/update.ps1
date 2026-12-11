@@ -4,7 +4,8 @@
 
 .DESCRIPTION
   1. Pulls the latest commits of this repo (when it has a GitHub remote).
-  2. Refreshes every marketplace and updates every plugin in plugins.json.
+  2. Moves every skill submodule in vendor/ to its latest commit, refreshes
+     every marketplace and updates every plugin in plugins.json.
   3. Adds any plugin installed in Claude Code but missing from plugins.json
      (plugins synced from claude.ai are left out: the app manages those).
   4. Writes the installed versions back into plugins.json.
@@ -31,6 +32,9 @@ if (-not $NoUpdate) {
     Write-Host '== git pull' -ForegroundColor Cyan
     & git -C $Repo pull --ff-only
   }
+
+  Write-Host '== Skill submodules (vendor/)' -ForegroundColor Cyan
+  & git -C $Repo submodule update --init --remote
 
   Write-Host '== Marketplaces' -ForegroundColor Cyan
   & claude plugin marketplace update
