@@ -1,0 +1,32 @@
+{
+  "$comment": "Plugins installed in Claude Code from a marketplace. scripts/install.ps1 installs every entry; scripts/update.ps1 updates them and adds any new ones it finds installed.",
+  "marketplaces": [
+    {
+      "name": "claude-plugins-official",
+      "source": "anthropics/claude-plugins-official"
+    },
+    {
+      "name": "understand-anything",
+      "source": "Egonex-AI/Understand-Anything"
+    }
+  ],
+  "plugins": [
+    {
+      "id": "understand-anything@understand-anything",
+      "description": "Turns any codebase into an interactive knowledge graph, guided tour and dashboard (/understand, /understand-dashboard, /understand-chat ...).",
+      "homepage": "https://github.com/Egonex-AI/Understand-Anything",
+      "license": "MIT",
+      "version": "2.9.8",
+      "added": "2026-12-10",
+      "needs": "Node.js 22+ and pnpm 10+"
+    },
+    {
+      "id": "vercel@claude-plugins-official",
+      "description": "Vercel integration: deployments, build status, logs, domains and env vars from Claude Code.",
+      "homepage": "https://github.com/vercel/vercel-plugin",
+      "license": "Apache-2.0",
+      "version": "0.56.0",
+      "added": "2026-11-23"
+    }
+  ]
+}
