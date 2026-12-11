@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-11
+
+- `install.ps1` and `update.ps1` now report failed `git` and `claude` commands and exit with code 1 (PowerShell does not stop on them by itself); `update.ps1` stops if `git pull` fails.
+
 ## 2026-12-10 (later)
 
 - Added plugin **hallmark** 2.0.0 (Nutlope/hallmark, MIT).
