@@ -10,6 +10,26 @@ function Assert-ClaudeCli {
   }
 }
 
+# Native commands (git, claude) don't stop the script when they fail, even with
+# $ErrorActionPreference = 'Stop'. Call this right after one to record a failure.
+$script:Failed = @()
+function Test-LastExit([string]$What) {
+  if ($LASTEXITCODE -ne 0) {
+    Write-Warning "$What failed (exit code $LASTEXITCODE)."
+    $script:Failed += $What
+  }
+}
+
+# Ends the script: exit code 1 and a list of what failed, if anything did.
+function Complete-Run([string]$DoneMessage) {
+  Write-Host ''
+  if ($script:Failed.Count) {
+    Write-Warning ("These steps failed: " + ($script:Failed -join '; ') + '. Fix them and run the script again (it skips what is already done).')
+    exit 1
+  }
+  Write-Host $DoneMessage -ForegroundColor Green
+}
+
 function Read-Manifest {
   Get-Content -Raw -Encoding UTF8 $script:ManifestPath | ConvertFrom-Json
 }
@@ -20,7 +40,7 @@ function Save-Manifest($Manifest) {
   [System.IO.File]::WriteAllText($script:ManifestPath, $json + "`n", (New-Object System.Text.UTF8Encoding($false)))
   # Windows PowerShell 5.1 indents JSON oddly; re-indent it with Node when present.
   if (Get-Command node -ErrorAction SilentlyContinue) {
-    & node -e "const fs=require('fs'),p=process.argv[1];fs.writeFileSync(p,JSON.stringify(JSON.parse(fs.readFileSync(p,'utf8').replace(/^﻿/,'')),null,2)+'\n')" $script:ManifestPath
+    & node -e "const fs=require('fs'),p=process.argv[1];fs.writeFileSync(p,JSON.stringify(JSON.parse(fs.readFileSync(p,'utf8').replace(/^\uFEFF/,'')),null,2)+'\n')" $script:ManifestPath
   }
 }
 

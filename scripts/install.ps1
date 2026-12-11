@@ -5,8 +5,9 @@
 .DESCRIPTION
   1. Adds every marketplace listed in plugins.json.
   2. Installs every plugin listed in plugins.json (user scope).
-  3. Links every folder in skills/ into ~/.claude/skills/ with a directory
-     junction, so the copy Claude uses is always this repo's copy.
+  3. Initialises the git submodules in vendor/, then links every folder in
+     skills/ and every entry in skills.json into ~/.claude/skills/ with a
+     directory junction, so the copy Claude uses is always this repo's copy.
 
   Safe to run again: anything already there is skipped.
 
@@ -30,6 +31,7 @@ foreach ($m in $Manifest.marketplaces) {
   } else {
     Write-Host "  add   $($m.name) ($($m.source))"
     & claude plugin marketplace add $m.source
+    Test-LastExit "claude plugin marketplace add $($m.source)"
   }
 }
 
@@ -41,12 +43,13 @@ foreach ($p in $Manifest.plugins) {
   } else {
     Write-Host "  add   $($p.id)"
     & claude plugin install $p.id
+    Test-LastExit "claude plugin install $($p.id)"
   }
 }
 
 Write-Host '== Skills' -ForegroundColor Cyan
 & git -C $Repo submodule update --init
+Test-LastExit 'git submodule update --init'
 Sync-SkillLinks
 
-Write-Host ''
-Write-Host 'Done. Start a new Claude Code session to load new plugins and skills.' -ForegroundColor Green
+Complete-Run 'Done. Start a new Claude Code session to load new plugins and skills.'
