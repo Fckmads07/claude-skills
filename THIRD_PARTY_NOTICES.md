@@ -27,6 +27,12 @@ Each one is covered by its own license, not by this repo's MIT license.
 - License: MIT. Full text: https://github.com/Nutlope/hallmark/blob/main/LICENSE
 - Its photo library lists Wikimedia Commons images, each under its own licence (CC0, public domain, CC BY or CC BY-SA).
 
+### Ponytail
+
+- Repository: https://github.com/DietrichGebert/ponytail
+- Author: Dietrich Gebert
+- License: MIT. Full text: https://github.com/DietrichGebert/ponytail/blob/main/LICENSE
+
 ## Skills
 
 ### video-use (`vendor/video-use`)

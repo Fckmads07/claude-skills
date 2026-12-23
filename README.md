@@ -10,9 +10,10 @@ Installed from a plugin marketplace. The code stays in its own repo; [`plugins.j
 
 | Plugin | What it does | License | Version |
 |---|---|---|---|
-| [understand-anything](https://github.com/Egonex-AI/Understand-Anything) | Turns any codebase into an interactive knowledge graph, guided tour and dashboard. Commands: `/understand`, `/understand-dashboard`, `/understand-chat`, `/understand-explain`, `/understand-diff`, `/understand-onboard`. Needs Node.js 22+ and pnpm 10+. | MIT | 2.9.8 |
+| [understand-anything](https://github.com/Egonex-AI/Understand-Anything) | Turns any codebase into an interactive knowledge graph, guided tour and dashboard. Commands: `/understand`, `/understand-dashboard`, `/understand-chat`, `/understand-explain`, `/understand-diff`, `/understand-onboard`. Needs Node.js 22+ and pnpm 10+. | MIT | 2.10.8 |
 | [vercel](https://github.com/vercel/vercel-plugin) | Vercel deployments, build status, logs, domains and env vars from Claude Code. | Apache-2.0 | 0.56.0 |
 | [hallmark](https://github.com/Nutlope/hallmark) | Anti-AI-slop design skill: builds and redesigns pages with real themes and layouts, and lints them for generic AI-looking tells. Command: `/hallmark:hallmark`. Optional: `puppeteer-core` + Chrome for render checks, `TOGETHER_API_KEY` for image generation. | MIT | 2.0.0 |
+| [ponytail](https://github.com/DietrichGebert/ponytail) | Lazy senior dev mode: the smallest change that fully solves the task, plus code reviews and audits. Commands: `/ponytail`, `/ponytail-review`, `/ponytail-audit`. | MIT | 5.4.0 |
 
 ### Skills
 
@@ -27,7 +28,7 @@ Skills by other people are kept as git submodules in [`vendor/`](vendor/) and li
 
 ### Synced from claude.ai
 
-These come with my claude.ai account and sync to Claude Code by themselves, so the scripts don't touch them: aip, backend-design, data, engineering, frontend-design, humanize-writing, humanizer, obsidian-notes, obsidian-sync, omniout, runpod, skill-creator, slack, small-business, superpowers, token-saver, unity, vercel.
+These come with my claude.ai account and sync to Claude Code by themselves, so the scripts don't touch them: agentic-sdlc, aip, backend-design, data, engineering, frontend-design, graphify, humanize-writing, humanizer, obsidian-notes, obsidian-sync, omniout, runpod, skill-creator, slack, small-business, superpowers, token-saver, unity, vercel.
 
 ## Install on a new computer
 
