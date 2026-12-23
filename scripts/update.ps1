@@ -7,7 +7,8 @@
   2. Moves every skill submodule in vendor/ to its latest commit, refreshes
      every marketplace and updates every plugin in plugins.json.
   3. Adds any plugin installed in Claude Code but missing from plugins.json
-     (plugins synced from claude.ai are left out: the app manages those).
+     (plugins synced from claude.ai and those built into Claude Code are left
+     out: the app manages those).
   4. Writes the installed versions back into plugins.json.
   5. Re-links skills/ and skills.json entries into ~/.claude/skills/.
 
@@ -53,7 +54,7 @@ if (-not $NoUpdate) {
 Write-Host '== plugins.json' -ForegroundColor Cyan
 $Manifest = Read-Manifest
 $changed = $false
-$installed = @(Get-ClaudeJson @('plugin', 'list', '--json') | Where-Object { $_.scope -ne 'synced' })
+$installed = @(Get-ClaudeJson @('plugin', 'list', '--json') | Where-Object { $_.scope -ne 'synced' -and $_.id -notlike '*@builtin' })
 $marketplaces = @(Get-ClaudeJson @('plugin', 'marketplace', 'list', '--json'))
 
 foreach ($i in $installed) {

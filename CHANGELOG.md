@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-23
+
+- Added plugin **ponytail** 5.4.0 (DietrichGebert/ponytail, MIT).
+- Updated **understand-anything** 2.9.8 → 2.10.8 and the **video-lens** submodule.
+- `update.ps1` no longer stops on the plugins built into Claude Code, which have no install date, and leaves them out of `plugins.json`.
+
 ## 2026-12-11
 
 - `install.ps1` and `update.ps1` now report failed `git` and `claude` commands and exit with code 1 (PowerShell does not stop on them by itself); `update.ps1` stops if `git pull` fails.

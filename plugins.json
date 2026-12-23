@@ -12,6 +12,10 @@
     {
       "name": "hallmark",
       "source": "Nutlope/hallmark"
+    },
+    {
+      "name": "ponytail",
+      "source": "DietrichGebert/ponytail"
     }
   ],
   "plugins": [
@@ -20,7 +24,7 @@
       "description": "Turns any codebase into an interactive knowledge graph, guided tour and dashboard (/understand, /understand-dashboard, /understand-chat ...).",
       "homepage": "https://github.com/Egonex-AI/Understand-Anything",
       "license": "MIT",
-      "version": "2.9.8",
+      "version": "2.10.8",
       "added": "2026-12-10",
       "needs": "Node.js 22+ and pnpm 10+"
     },
@@ -40,6 +44,14 @@
       "version": "2.0.0",
       "added": "2026-12-10",
       "needs": "Node.js 18+; optional puppeteer-core + Chrome for render checks; optional TOGETHER_API_KEY for image generation"
+    },
+    {
+      "id": "ponytail@ponytail",
+      "description": "Lazy senior dev mode: the smallest change that fully solves the task, plus code reviews and audits (/ponytail, /ponytail-review, /ponytail-audit).",
+      "homepage": "https://github.com/DietrichGebert/ponytail",
+      "license": "MIT",
+      "version": "5.4.0",
+      "added": "2026-12-11"
     }
   ]
 }
