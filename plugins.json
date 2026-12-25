@@ -16,6 +16,18 @@
     {
       "name": "ponytail",
       "source": "DietrichGebert/ponytail"
+    },
+    {
+      "name": "ffmpeg-skill",
+      "source": "kajisho5/ffmpeg-skill"
+    },
+    {
+      "name": "hyperframes",
+      "source": "heygen-com/hyperframes"
+    },
+    {
+      "name": "motion-skills",
+      "source": "iart-ai/motion-skills"
     }
   ],
   "plugins": [
@@ -52,6 +64,33 @@
       "license": "MIT",
       "version": "5.4.0",
       "added": "2026-12-11"
+    },
+    {
+      "id": "ffmpeg-skill@ffmpeg-skill",
+      "description": "Local FFmpeg video and audio editing: cut, captions, reframe, loudness, platform exports.",
+      "homepage": "https://github.com/kajisho5/ffmpeg-skill",
+      "license": "MIT",
+      "version": "4.40.44",
+      "added": "2026-12-24",
+      "needs": "FFmpeg 6.1+ and Python 3.10+"
+    },
+    {
+      "id": "hyperframes@hyperframes",
+      "description": "Write HTML, render video: animations, captions, overlays. Its tools send anonymous usage stats unless `HYPERFRAMES_NO_TELEMETRY=1` is set.",
+      "homepage": "https://github.com/heygen-com/hyperframes",
+      "license": "Apache-2.0",
+      "version": "0.10.70",
+      "added": "2026-12-24",
+      "needs": "Node.js 22+ and FFmpeg"
+    },
+    {
+      "id": "motion-skills@motion-skills",
+      "description": "Motion graphics: explainers, animated charts, b-roll, lower thirds, Remotion video.",
+      "homepage": "https://github.com/iart-ai/motion-skills",
+      "license": "MIT",
+      "version": "2.0.0",
+      "added": "2026-12-24",
+      "needs": "Node.js"
     }
   ]
 }

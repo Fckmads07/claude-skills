@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-24
+
+- Added plugins **ffmpeg-skill** 4.40.44 (kajisho5/ffmpeg-skill, MIT), **hyperframes** 0.10.70 (heygen-com/hyperframes, Apache-2.0) and **motion-skills** 2.0.0 (iart-ai/motion-skills, MIT) for video editing.
+
 ## 2026-12-23
 
 - Added plugin **ponytail** 5.4.0 (DietrichGebert/ponytail, MIT).

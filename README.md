@@ -14,6 +14,9 @@ Installed from a plugin marketplace. The code stays in its own repo; [`plugins.j
 | [vercel](https://github.com/vercel/vercel-plugin) | Vercel deployments, build status, logs, domains and env vars from Claude Code. | Apache-2.0 | 0.56.0 |
 | [hallmark](https://github.com/Nutlope/hallmark) | Anti-AI-slop design skill: builds and redesigns pages with real themes and layouts, and lints them for generic AI-looking tells. Command: `/hallmark:hallmark`. Optional: `puppeteer-core` + Chrome for render checks, `TOGETHER_API_KEY` for image generation. | MIT | 2.0.0 |
 | [ponytail](https://github.com/DietrichGebert/ponytail) | Lazy senior dev mode: the smallest change that fully solves the task, plus code reviews and audits. Commands: `/ponytail`, `/ponytail-review`, `/ponytail-audit`. | MIT | 5.4.0 |
+| [ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) | Local FFmpeg video and audio editing: cut, captions, reframe, loudness, platform exports. Needs FFmpeg 6.1+ and Python 3.10+. | MIT | 4.40.44 |
+| [hyperframes](https://github.com/heygen-com/hyperframes) | Write HTML, render video: animations, captions, overlays. Its tools send anonymous usage stats unless `HYPERFRAMES_NO_TELEMETRY=1` is set. Needs Node.js 22+ and FFmpeg. | Apache-2.0 | 0.10.70 |
+| [motion-skills](https://github.com/iart-ai/motion-skills) | Motion graphics: explainers, animated charts, b-roll, lower thirds, Remotion video. Needs Node.js. | MIT | 2.0.0 |
 
 ### Skills
 

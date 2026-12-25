@@ -33,6 +33,24 @@ Each one is covered by its own license, not by this repo's MIT license.
 - Author: Dietrich Gebert
 - License: MIT. Full text: https://github.com/DietrichGebert/ponytail/blob/main/LICENSE
 
+### ffmpeg-skill
+
+- Repository: https://github.com/kajisho5/ffmpeg-skill
+- Author: kajisho5
+- License: MIT License. Full text: https://github.com/kajisho5/ffmpeg-skill/blob/main/LICENSE
+
+### hyperframes
+
+- Repository: https://github.com/heygen-com/hyperframes
+- Author: HeyGen
+- License: Apache License 2.0. Full text: https://github.com/heygen-com/hyperframes/blob/main/LICENSE
+
+### motion-skills
+
+- Repository: https://github.com/iart-ai/motion-skills
+- Author: iart.ai
+- License: MIT License. Full text: https://github.com/iart-ai/motion-skills/blob/main/LICENSE
+
 ## Skills
 
 ### video-use (`vendor/video-use`)
